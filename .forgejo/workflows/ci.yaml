@@ -83,7 +83,7 @@ jobs:
             SRC_PATH="target/${TARGET}/release/libjoaju_chem.a"
             if [ -n "$FORGEJO_TOKEN" ] && [ -f "$SRC_PATH" ]; then
               echo "-> Enviando $DEST_NAME para Generic Packages ($VERSION)..."
-              curl -s -X PUT \
+              curl -s -f --http1.1 --retry 3 -X PUT \
                 -H "Authorization: token $FORGEJO_TOKEN" \
                 -T "$SRC_PATH" \
                 "https://gambi.2lp.in/api/packages/lumen/generic/joaju-chem-static/${VERSION}/${DEST_NAME}"
@@ -94,7 +94,7 @@ jobs:
           # Fallback nativo
           cargo build --release || true
           if [ -n "$FORGEJO_TOKEN" ] && [ -f "target/release/libjoaju_chem.a" ]; then
-            curl -s -X PUT \
+            curl -s -f --http1.1 --retry 3 -X PUT \
               -H "Authorization: token $FORGEJO_TOKEN" \
               -T "target/release/libjoaju_chem.a" \
               "https://gambi.2lp.in/api/packages/lumen/generic/joaju-chem-static/${VERSION}/libjoaju_chem-x86_64-linux.a" || true
