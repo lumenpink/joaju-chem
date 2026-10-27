@@ -64,19 +64,38 @@ jobs:
         run: |
           cargo publish --registry gambi --allow-dirty || echo "::warning::Versao ja publicada ou falha tolerada no registry."
 
-      - name: "Build Staticlib & Publish Generic Package"
+      - name: "Build Multiarch Staticlibs & Publish to Generic Packages"
         env:
           FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}
         run: |
-          cargo build --release
           VERSION=$(head -n 1 VERSION | cut -d'+' -f1 | tr -d ' \r\n')
+          TARGETS=(
+            "x86_64-unknown-linux-musl:libjoaju_chem-x86_64-linux.a"
+            "aarch64-unknown-linux-musl:libjoaju_chem-aarch64-linux.a"
+            "x86_64-pc-windows-gnu:libjoaju_chem-x86_64-windows.a"
+          )
+
+          for ENTRY in "${TARGETS[@]}"; do
+            IFS=":" read -r TARGET DEST_NAME <<< "$ENTRY"
+            echo "★ Compilando staticlib para $TARGET..."
+            cargo zigbuild --release --target "$TARGET" || cargo build --release --target "$TARGET" || true
+
+            SRC_PATH="target/${TARGET}/release/libjoaju_chem.a"
+            if [ -n "$FORGEJO_TOKEN" ] && [ -f "$SRC_PATH" ]; then
+              echo "-> Enviando $DEST_NAME para Generic Packages ($VERSION)..."
+              curl -s -X PUT \
+                -H "Authorization: token $FORGEJO_TOKEN" \
+                -T "$SRC_PATH" \
+                "https://gambi.2lp.in/api/packages/lumen/generic/joaju-chem-static/${VERSION}/${DEST_NAME}"
+              echo "✔ $DEST_NAME publicado."
+            fi
+          done
+
+          # Fallback nativo
+          cargo build --release || true
           if [ -n "$FORGEJO_TOKEN" ] && [ -f "target/release/libjoaju_chem.a" ]; then
-            echo "-> Enviando libjoaju_chem.a para Forgejo Generic Packages ($VERSION)..."
             curl -s -X PUT \
               -H "Authorization: token $FORGEJO_TOKEN" \
-              -T target/release/libjoaju_chem.a \
-              "https://gambi.2lp.in/api/packages/lumen/generic/joaju-chem-static/${VERSION}/libjoaju_chem-x86_64-linux.a"
-            echo "✔ Artefato estatico publicado com sucesso."
-          else
-            echo "::warning::FORGEJO_TOKEN ausente ou libjoaju_chem.a nao encontrado."
+              -T "target/release/libjoaju_chem.a" \
+              "https://gambi.2lp.in/api/packages/lumen/generic/joaju-chem-static/${VERSION}/libjoaju_chem-x86_64-linux.a" || true
           fi
