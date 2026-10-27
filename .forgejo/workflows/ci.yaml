@@ -74,7 +74,18 @@ jobs:
 
       - name: "Publish Crate to Sovereign Cargo Registry"
         run: |
-          cargo publish --registry gambi --allow-dirty
+          VERSION=$(head -n 1 VERSION | cut -d'+' -f1 | tr -d ' \r\n')
+          echo "-> Publicando joaju-chem no registry gambi..."
+          PUBLISH_OUT=$(cargo publish --registry gambi --allow-dirty 2>&1) || {
+            STATUS=$?
+            if echo "$PUBLISH_OUT" | grep -q "already exists"; then
+              echo "::notice::Crate joaju-chem@${VERSION} ja consta publicada no registry soberano."
+            else
+              echo "$PUBLISH_OUT" >&2
+              echo "::error::Falha critica na publicacao da crate no registry soberano!"
+              exit $STATUS
+            fi
+          }
 
       - name: "Build Multiarch Staticlibs & Publish to Generic Packages"
         env:
