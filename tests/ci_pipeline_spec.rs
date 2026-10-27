@@ -1,3 +1,5 @@
+//! Test ensuring CI workflow is configured for stable staticlib uploads.
+
 #[test]
 fn test_ci_workflow_contains_staticlib_publish() {
     let ci_yaml =
