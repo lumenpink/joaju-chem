@@ -20,6 +20,11 @@ cd joaju-chem
 cccp check
 ```
 
+## 📦 Artefatos Estáticos
+
+Artefatos pré-compilados (`libjoaju_chem.a`) com símbolos C-ABI são gerados pelo CI no Forgejo Generic Packages:
+`https://gambi.2lp.in/api/packages/lumen/generic/joaju-chem-static/<version>/libjoaju_chem-x86_64-linux.a`
+
 ## 📄 Licença
 
 Distribuído sob a licença [Apache-2.0](./LICENSE).
