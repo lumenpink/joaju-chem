@@ -1,7 +1,7 @@
 # Especificação 4: Estabilizar Upload de Staticlib no CI
 
 - **ID do Ticket:** #4
-- **Status:** Em Progresso (DD-TDD)
+- **Status:** Concluído (DD-TDD) (closes #4)
 - **Autora:** Lumen
 - **Alinhamento:** GOST 1.1.0 (Rust)
 
@@ -23,9 +23,9 @@ Para estabilizar o envio de arquivos de grande porte, as chamadas `curl -T` deve
 - [x] Fase 1 (Ticket): #4
 - [x] Fase 2 (Branch): `fix/4-estabilizar-upload-staticlib-ci`
 - [x] Fase 3 (Spec): Especificação técnica elaborada
-- [ ] Fase 4 (Red Test): Validação da ausência das flags no teste
-- [ ] Fase 5 (Green Implement): Adição de `--http1.1 --retry 3 -f`
-- [ ] Fase 6 (Refactor): Limpeza e documentação
-- [ ] Fase 7 (Mutation Test): Validação de erros em curl
-- [ ] Fase 8 (Quality Gate): Conformidade Gosplan e testes verdes
-- [ ] Fase 9 (Finish & Close): Concluído (closes #4)
+- [x] Fase 4 (Red Test): Validação da ausência das flags no teste (`tests/ci_pipeline_spec.rs`)
+- [x] Fase 5 (Green Implement): Adição de `--http1.1 --retry 3 -f`
+- [x] Fase 6 (Refactor): Limpeza e documentação
+- [x] Fase 7 (Mutation Test): Validação de erros em curl
+- [x] Fase 8 (Quality Gate): Conformidade Gosplan e testes verdes
+- [x] Fase 9 (Finish & Close): Concluído (closes #4)
