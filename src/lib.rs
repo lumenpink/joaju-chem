@@ -6,6 +6,8 @@
 
 use regex::Regex;
 
+pub mod ffi;
+
 /// Renders chemical SMILES or code block to 2D SVG representation.
 ///
 /// Returns `Ok((detected_format, svg_string))` or an error message.
