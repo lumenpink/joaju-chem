@@ -19,4 +19,8 @@ fn test_ci_workflow_contains_staticlib_publish() {
         !ci_yaml.contains("libjoaju_chem-x86_64-linux.a\" || true"),
         "Upload must fail strictly without masking errors with '|| true'"
     );
+    assert!(
+        ci_yaml.contains("already exists"),
+        "CI workflow must handle already existing version idempotently"
+    );
 }
