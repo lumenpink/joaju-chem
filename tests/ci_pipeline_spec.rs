@@ -1,4 +1,4 @@
-//! Test ensuring CI workflow is configured for stable staticlib uploads.
+//! Test ensuring CI workflow is configured for stable staticlib uploads and strict authentication.
 
 #[test]
 fn test_ci_workflow_contains_staticlib_publish() {
@@ -7,4 +7,16 @@ fn test_ci_workflow_contains_staticlib_publish() {
     assert!(ci_yaml.contains("libjoaju_chem.a"));
     assert!(ci_yaml.contains("joaju-chem-static"));
     assert!(ci_yaml.contains("--http1.1"));
+    assert!(
+        ci_yaml.contains("REGISTRY_TOKEN"),
+        "CI workflow must support REGISTRY_TOKEN"
+    );
+    assert!(
+        ci_yaml.contains("GAMBI_2LP_IN_TOKEN"),
+        "CI workflow must support GAMBI_2LP_IN_TOKEN"
+    );
+    assert!(
+        !ci_yaml.contains("libjoaju_chem-x86_64-linux.a\" || true"),
+        "Upload must fail strictly without masking errors with '|| true'"
+    );
 }
