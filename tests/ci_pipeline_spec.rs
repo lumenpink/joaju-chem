@@ -23,4 +23,8 @@ fn test_ci_workflow_contains_staticlib_publish() {
         ci_yaml.contains("already exists"),
         "CI workflow must handle already existing version idempotently"
     );
+    assert!(
+        ci_yaml.contains("Bearer"),
+        "CI workflow must format Cargo token with Bearer prefix"
+    );
 }
