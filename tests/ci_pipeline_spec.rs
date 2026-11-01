@@ -30,4 +30,8 @@ fn test_ci_workflow_contains_staticlib_publish() {
         ci_yaml.contains("/api/packages/lumen/generic/joaju-chem-static/latest/${DEST_NAME}"),
         "CI workflow must publish staticlibs under the latest alias"
     );
+    assert!(
+        !ci_yaml.contains("/latest/${DEST_NAME}\" || true"),
+        "Latest alias upload must not mask failures with || true"
+    );
 }
