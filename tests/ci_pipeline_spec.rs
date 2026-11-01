@@ -26,4 +26,8 @@ fn test_ci_workflow_contains_staticlib_publish() {
         ci_yaml.contains("Bearer"),
         "CI workflow must format Cargo token with Bearer prefix"
     );
+    assert!(
+        ci_yaml.contains("/api/packages/lumen/generic/joaju-chem-static/latest/${DEST_NAME}"),
+        "CI workflow must publish staticlibs under the latest alias"
+    );
 }
