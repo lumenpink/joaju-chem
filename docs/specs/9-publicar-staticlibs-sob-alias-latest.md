@@ -12,9 +12,9 @@ Assegurar que o workflow de CI do repositório `joaju-chem` publique os binário
 - [x] Fase 1 (Ticket): #9 criado
 - [x] Fase 2 (Branch): `chore/9-publicar-staticlibs-sob-alias-latest`
 - [x] Fase 3 (Spec): Elaborada
-- [ ] Fase 4 (Red Test): Teste automatizado falho para validação do alias latest
-- [ ] Fase 5 (Green Implement): Inclusão do upload para latest no ci.yml
-- [ ] Fase 6 (Refactor): Limpeza
-- [ ] Fase 7 (Mutation): Testes adversariais
-- [ ] Fase 8 (Quality Gate): Auditoria e conformidade estrita
-- [ ] Fase 9 (Finish): Encerramento com cccp close e merge
+- [x] Fase 4 (Red Test): Teste automatizado falho para validação do alias latest
+- [x] Fase 5 (Green Implement): Inclusão do upload para latest no ci.yml
+- [x] Fase 6 (Refactor): Limpeza
+- [x] Fase 7 (Mutation): Testes adversariais
+- [x] Fase 8 (Quality Gate): Auditoria e conformidade estrita
+- [x] Fase 9 (Finish): Encerramento com cccp close e merge
