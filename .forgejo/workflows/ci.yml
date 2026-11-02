@@ -1,4 +1,4 @@
-name: CI, Quality & Sovereign Release
+name: CI, Quality & Release
 
 on:
   push:
@@ -51,7 +51,7 @@ jobs:
           fi
 
   publish:
-    name: "Publish Sovereign Crate & Staticlib Generic Package"
+    name: "Publish Canonical Crate & Staticlib Generic Package"
     runs-on: ubuntu-latest
     container:
       image: gambi.2lp.in/lumen/gost-ci-cross:latest
@@ -74,7 +74,7 @@ jobs:
           RAW_TOKEN="${TOKEN#Bearer }"
           printf '[registries.gambi]\ntoken = "Bearer %s"\n' "$RAW_TOKEN" > "$HOME/.cargo/credentials.toml"
 
-      - name: "Publish Crate to Sovereign Cargo Registry"
+      - name: "Publish Crate to Canonical Cargo Registry"
         run: |
           VERSION=$(head -n 1 VERSION | cut -d'+' -f1 | tr -d ' \r\n')
           echo "-> Publicando joaju-chem no registry gambi..."
@@ -128,3 +128,13 @@ jobs:
               exit 1
             fi
           done
+
+      - name: "Notify Kombinat Daemon of Release Cascade"
+        run: |
+          VERSION=$(head -n 1 VERSION | cut -d'+' -f1 | tr -d ' \r\n')
+          echo "★ Notificando Kombinat da publicação de joaju-chem@${VERSION}..."
+          curl -s -X POST http://127.0.0.1:4040/api/cascade/dispatch \
+            -H "Content-Type: application/json" \
+            -d "{\"package\": \"joaju-chem\", \"version\": \"${VERSION}\"}" || {
+            echo "::warning::Falha ao contatar Kombinat daemon em 127.0.0.1:4040. Continuando sem abortar CI."
+          }
