@@ -11,6 +11,9 @@ Além disso, removemos quaisquer termos contrários às diretrizes de estilo do 
 - Atualizar a suíte de testes `tests/ci_pipeline_spec.rs` para auditar a existência da notificação ao Kombinat no workflow.
 
 ## 3. Plano de Testes (DD-TDD)
-- Fase 4 (Red Test): Adicionar asserção em `tests/ci_pipeline_spec.rs` verificando presença de `http://127.0.0.1:4040/api/cascade/dispatch` e `joaju-chem`.
-- Fase 5 (Green Implement): Atualizar `.forgejo/workflows/ci.yml`.
-- Fase 8: Testes verdes, clippy limpo, `cccp check --strict`.
+- Fase 4 (Red Test): Adicionado teste em `tests/ci_pipeline_spec.rs` verificando presença de `http://127.0.0.1:4040/api/cascade/dispatch` e `joaju-chem`.
+- Fase 5 (Green Implement): Atualizado `.forgejo/workflows/ci.yml` com novo step de notificação ao Kombinat e purga de termos não autorizados.
+- Fase 8: Testes verdes, clippy limpo, `cccp check --strict` com 100% de conformidade.
+
+## 4. Status do Ciclo DD-TDD
+- **Status:** Concluído com sucesso (Fases 1 a 9).
