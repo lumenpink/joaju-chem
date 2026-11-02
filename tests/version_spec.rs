@@ -11,7 +11,7 @@ fn test_rust_version_constant() {
 
 #[test]
 fn test_c_abi_version_export() {
-    let c_ptr = unsafe { joaju_chem::ffi::joaju_chem_version() };
+    let c_ptr = joaju_chem::ffi::joaju_chem_version();
     assert!(!c_ptr.is_null(), "joaju_chem_version pointer must not be null");
     let c_str = unsafe { CStr::from_ptr(c_ptr) };
     let version_str = c_str.to_str().expect("Valid UTF-8 C string");

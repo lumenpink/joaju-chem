@@ -6,6 +6,9 @@
 
 use regex::Regex;
 
+/// Canonical SemVer version of the crate.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
 pub mod ffi;
 
 /// Renders chemical SMILES or code block to 2D SVG representation.
