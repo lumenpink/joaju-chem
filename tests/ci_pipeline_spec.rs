@@ -34,4 +34,8 @@ fn test_ci_workflow_contains_staticlib_publish() {
         !ci_yaml.contains("/latest/${DEST_NAME}\" || true"),
         "Latest alias upload must not mask failures with || true"
     );
+    assert!(
+        ci_yaml.contains("http://127.0.0.1:4040/api/cascade/dispatch"),
+        "CI workflow must notify Kombinat cascade daemon on release"
+    );
 }
