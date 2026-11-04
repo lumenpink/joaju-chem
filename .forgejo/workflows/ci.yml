@@ -117,6 +117,10 @@ jobs:
                 -T "$SRC_PATH" \
                 "https://gambi.2lp.in/api/packages/lumen/generic/joaju-chem-static/${VERSION}/${DEST_NAME}"
 
+              echo "-> Limpando eventual versao previa do alias latest..."
+              curl -s -X DELETE -H "Authorization: token $TOKEN" \
+                "https://gambi.2lp.in/api/packages/lumen/generic/joaju-chem-static/latest/${DEST_NAME}" 2>/dev/null || true
+
               echo "-> Disponibilizando $DEST_NAME sob o alias latest..."
               curl -s -f --http1.1 --retry 3 -X PUT \
                 -H "Authorization: token $TOKEN" \
@@ -135,6 +139,8 @@ jobs:
           echo "★ Notificando Kombinat da publicação de joaju-chem@${VERSION}..."
           curl -s -X POST http://127.0.0.1:4040/api/cascade/dispatch \
             -H "Content-Type: application/json" \
+            -d "{\"package\": \"joaju-chem\", \"version\": \"${VERSION}\"}" || curl -s -X POST http://172.17.0.1:4040/api/cascade/dispatch \
+            -H "Content-Type: application/json" \
             -d "{\"package\": \"joaju-chem\", \"version\": \"${VERSION}\"}" || {
-            echo "::warning::Falha ao contatar Kombinat daemon em 127.0.0.1:4040. Continuando sem abortar CI."
+            echo "::warning::Falha ao contatar Kombinat daemon em 127.0.0.1:4040 ou 172.17.0.1:4040. Continuando sem abortar CI."
           }
