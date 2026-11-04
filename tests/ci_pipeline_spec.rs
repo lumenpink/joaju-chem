@@ -46,4 +46,8 @@ fn test_ci_workflow_contains_staticlib_publish() {
         ci_yaml.contains("http://172.17.0.1:4040/api/cascade/dispatch"),
         "CI workflow must include docker bridge fallback for Kombinat"
     );
+    assert!(
+        !ci_yaml.contains("Sovereign"),
+        "CI workflow must purge imperialist terminology"
+    );
 }
