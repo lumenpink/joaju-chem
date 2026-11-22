@@ -26,7 +26,7 @@ fn test_ffi_render_success() {
     let fmt_str = unsafe { CStr::from_ptr(out_fmt).to_str().unwrap() };
     let svg_str = unsafe { CStr::from_ptr(out_svg).to_str().unwrap() };
 
-    assert_eq!(fmt_str, "openchemlib");
+    assert_eq!(fmt_str, "chem");
     assert!(svg_str.contains("<svg"));
 
     unsafe {

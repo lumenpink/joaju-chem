@@ -18,13 +18,13 @@ pub fn render_chem(
     raw_code: &str,
     forced_format: Option<&str>,
 ) -> Result<(String, String), String> {
-    let re_fence = Regex::new(r"(?s)```(openchemlib|openbabel)\s*\n(.*?)```").unwrap();
+    let re_fence = Regex::new(r"(?s)```chem\s*\n(.*?)```").unwrap();
     let (detected_format, content) = if let Some(caps) = re_fence.captures(raw_code) {
-        let fmt = caps.get(1).map(|m| m.as_str()).unwrap_or("openchemlib");
-        let body = caps.get(2).map(|m| m.as_str()).unwrap_or(raw_code);
+        let fmt = "chem";
+        let body = caps.get(1).map(|m| m.as_str()).unwrap_or(raw_code);
         (fmt, body)
     } else {
-        (forced_format.unwrap_or("openchemlib"), raw_code)
+        (forced_format.unwrap_or("chem"), raw_code)
     };
 
     let clean_smiles: String = content
@@ -70,7 +70,10 @@ mod tests {
     fn test_legacy_alias_fence_not_stripped() {
         let block = "```openbabel\nc1ccccc1\n```";
         let res = render_chem(block, None);
-        assert!(res.is_err(), "Legacy alias openbabel must not be accepted as chem fence");
+        assert!(
+            res.is_err(),
+            "Legacy alias openbabel must not be accepted as chem fence"
+        );
     }
 
     #[test]
