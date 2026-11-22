@@ -54,16 +54,23 @@ mod tests {
     fn test_render_ethanol_smiles() {
         let smiles = "CCO";
         let (fmt, svg) = render_chem(smiles, None).expect("Failed to render ethanol");
-        assert_eq!(fmt, "openchemlib");
+        assert_eq!(fmt, "chem");
         assert!(svg.contains("<svg"));
     }
 
     #[test]
     fn test_render_code_block() {
-        let block = "```openbabel\n%% width=300\nc1ccccc1\n```";
+        let block = "```chem\n%% width=300\nc1ccccc1\n```";
         let (fmt, svg) = render_chem(block, None).expect("Failed to render benzene block");
-        assert_eq!(fmt, "openbabel");
+        assert_eq!(fmt, "chem");
         assert!(svg.contains("<svg"));
+    }
+
+    #[test]
+    fn test_legacy_alias_fence_not_stripped() {
+        let block = "```openbabel\nc1ccccc1\n```";
+        let res = render_chem(block, None);
+        assert!(res.is_err(), "Legacy alias openbabel must not be accepted as chem fence");
     }
 
     #[test]
