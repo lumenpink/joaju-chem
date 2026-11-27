@@ -1,4 +1,4 @@
-# Especificação Técnica: Autenticação Soberana de Publicação e Falha Estrita
+# Especificação Técnica: Autenticação Autônoma de Publicação e Falha Estrita
 
 - **Ticket**: [#5](https://gambi.2lp.in/lumen/joaju-chem/issues/5)
 - **Status**: Fase 3: Especificação

@@ -1,6 +1,6 @@
 [package]
 name = "joaju-chem"
-version = "0.1.0-dev.69+20261122.f964fff"
+version = "0.1.0-dev.70+20261122.30df8be"
 edition = "2021"
 description = "Chemical structure and SMILES depiction engine for Typst and SVG in Rust"
 license = "Apache-2.0"

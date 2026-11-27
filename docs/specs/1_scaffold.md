@@ -6,7 +6,7 @@
 - **Alinhamento:** GOST 1.1.0 (Rust)
 
 ## 1. Contexto & Escopo
-Crate autônoma e soberana `joaju-chem` para renderização de fórmulas e estruturas moleculares químicas em 2D SVG a partir de notação SMILES e blocos ````openchemlib`` e ````openbabel``.
+Crate autônoma e autônoma `joaju-chem` para renderização de fórmulas e estruturas moleculares químicas em 2D SVG a partir de notação SMILES e blocos ````openchemlib`` e ````openbabel``.
 
 ## 2. Implementação
 - Crate type `["rlib", "staticlib"]`

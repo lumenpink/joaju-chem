@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "slug": "joaju-chem",
+  "title": "Joaju Chem",
+  "site_type": "lib",
+  "tagline": "Módulo de química e renderização molecular do ecossistema Joaju",
+  "summary": "Biblioteca Rust/WebAssembly para parsing SMILES e renderização estrutural de moléculas no Joaju.",
+  "abstract": "O joaju-chem fornece componentes científicos para interpretação e visualização vetorial determinística de fórmulas químicas em documentos Joaju.",
+  "tags": ["joaju", "chem", "rust", "wasm", "markdown"],
+  "icon": "⚗️",
+  "theme": { "bg_color": "#1e1e2e", "accent_color": "#a6e3a1" }
+}

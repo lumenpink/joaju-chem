@@ -13,7 +13,7 @@ A crate `joaju-chem` exporta símbolos FFI em `staticlib` (`libjoaju_chem.a`). P
    - Executa no container `gambi.2lp.in/lumen/gost-ci-cross:latest`.
    - Compila release `cargo build --release`.
    - Extrai a versão canônica e faz upload via `curl -X PUT` com `FORGEJO_TOKEN`.
-   - Também publica a crate Cargo no registry soberano `gambi` (`cargo publish --registry gambi --allow-dirty`).
+   - Também publica a crate Cargo no registry autônomo `gambi` (`cargo publish --registry gambi --allow-dirty`).
 
 ## 3. Critérios de Aceitação
 1. Workflow válido e verificado por teste em `tests/ci_pipeline_spec.rs`.

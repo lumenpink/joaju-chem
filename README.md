@@ -28,3 +28,7 @@ Artefatos pré-compilados (`libjoaju_chem.a`) com símbolos C-ABI são gerados p
 ## 📄 Licença
 
 Distribuído sob a licença [Apache-2.0](./LICENSE).
+
+---
+
+Feito com amor travesti por [Lumen Pink](https://lumen.pink).

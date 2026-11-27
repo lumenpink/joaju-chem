@@ -8,7 +8,7 @@
 ## 1. Contexto & Motivação
 A crate `joaju-chem` renderiza estruturas moleculares e notação SMILES gerando diagramas SVG em 2D. Para permitir que compiladores e aplicações clientes (como `joaju` e `mandu`) reutilizem binários pré-compilados sem compilar toda a árvore de dependências de química (`chematic-smiles`, `chematic-depict`, `chematic-core`, etc.), a `staticlib` (`libjoaju_chem.a` e `joaju_chem.lib`) necessita de uma interface C-ABI pública estável.
 
-Adicionalmente, a esteira de CI do Forgejo compila os alvos estáticos e publica no registro de pacotes genéricos soberano (`https://gambi.2lp.in/api/packages/lumen/generic/joaju-chem-static/...`).
+Adicionalmente, a esteira de CI do Forgejo compila os alvos estáticos e publica no registro de pacotes genéricos autônomo (`https://gambi.2lp.in/api/packages/lumen/generic/joaju-chem-static/...`).
 
 ## 2. Requisitos Técnicos
 1. **Interface C-ABI (FFI):**
@@ -29,7 +29,7 @@ Adicionalmente, a esteira de CI do Forgejo compila os alvos estáticos e publica
    - [Cargo.toml](file:///home/lumen/src/joaju-chem/Cargo.toml) define `crate-type = ["rlib", "staticlib"]`.
    - Teste unitário e de integração para FFI em `tests/ffi_spec.rs`.
 
-3. **Automação de CI & Publicação Soberana:**
+3. **Automação de CI & Publicação Autônoma:**
    - Adicionar workflow job no `.forgejo/workflows/ci.yaml` que compila `staticlib` em release e disponibiliza para consumo.
 
 ## 3. Critérios de Aceitação
